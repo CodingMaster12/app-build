@@ -12,6 +12,8 @@ Everything below was run in this project. Nothing is estimated.
 | Browser tests on PostgreSQL 16 | **12 of 12 pass** |
 | `npm audit` | 0 known vulnerabilities |
 | Records survive a server restart, both databases | Pass |
+| Backup and restore on local PostgreSQL | Pass: login and records intact in the restored copy |
+| Clean clone, `npm ci`, `npm run check` | Pass |
 | `npm run dev`, sign-up to sample season | Works, no browser errors |
 | Printed statement and parent page | Reviewed as PDF, 2 pages each for the sample |
 

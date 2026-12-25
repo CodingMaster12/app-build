@@ -9,7 +9,7 @@
 - [ ] CSVs from at least 4 real banks import correctly (**needs you**)
 - [ ] Deployed and checked (**NEEDS AUTHORIZATION**)
 - [ ] `CONTACT_EMAIL` set and inbox watched
-- [ ] Backup made and restored once
+- [ ] Backup made and restored once on the real host (done locally)
 - [ ] Tried on a real iPhone and a real Android phone
 
 ## Ready to charge when

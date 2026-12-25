@@ -29,7 +29,11 @@ Use PostgreSQL's own tool, and keep the file encrypted and off the host:
 ```
 pg_dump "$DATABASE_URL" -Fc -f dueline.dump
 ```
-Restore into an empty database with `pg_restore`. **Neither step has been rehearsed.** Do it once before the first pilot.
+Restore into an empty database:
+```
+pg_restore --no-owner -d "$NEW_DATABASE_URL" dueline.dump
+```
+Rehearsed on 2026-12-25 with a local PostgreSQL 16: login and the sample season worked from the restored copy. Repeat it on the real host before the first pilot.
 
 ## If something goes wrong
 - **A private link leaks:** the treasurer replaces it in the app.
