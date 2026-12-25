@@ -1,0 +1,208 @@
+@import "tailwindcss";
+@import "@fontsource/barlow/latin-400.css";
+@import "@fontsource/barlow/latin-500.css";
+@import "@fontsource/barlow/latin-600.css";
+@import "@fontsource/barlow/latin-ext-400.css";
+@import "@fontsource/barlow/latin-ext-600.css";
+@import "@fontsource/barlow-condensed/latin-600.css";
+@import "@fontsource/barlow-condensed/latin-700.css";
+@import "@fontsource/barlow-condensed/latin-ext-600.css";
+@theme {
+  --color-ice: #f3f7fa;
+  --color-sheet: #ffffff;
+  --color-ink: #0e2233;
+  --color-slate: #4c6072;
+  --color-rule: #c9d6e0;
+  --color-blueline: #1a56b0;
+  --color-bluedeep: #123f85;
+  --color-redline: #c4222f;
+  --color-signed: #17704a;
+  --color-tape: #f6d54a;
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --radius-box: 4px;
+}
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--color-ice);
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  h1 {
+    font-size: 2.25rem;
+  }
+  h2 {
+    font-size: 1.625rem;
+  }
+  h3 {
+    font-size: 1.25rem;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-blueline);
+    outline-offset: 2px;
+  }
+  summary {
+    cursor: pointer;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+  td,
+  th {
+    font-variant-numeric: tabular-nums;
+  }
+}
+@layer components {
+  .box {
+    background: var(--color-sheet);
+    border: 1px solid var(--color-rule);
+    border-radius: var(--radius-box);
+  }
+  .label {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+  .cell-label {
+    font-size: 0.875rem;
+    color: var(--color-slate);
+  }
+  .figure {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.875rem;
+    line-height: 1.1;
+  }
+  .input {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid #7d90a0;
+    border-radius: var(--radius-box);
+    background: #fff;
+    padding: 0.5rem 0.75rem;
+    color: var(--color-ink);
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-box);
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    text-align: center;
+  }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .btn-primary {
+    background: var(--color-blueline);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: var(--color-bluedeep);
+  }
+  .btn-plain {
+    background: #fff;
+    border-color: #7d90a0;
+    color: var(--color-ink);
+  }
+  .btn-plain:hover {
+    background: var(--color-ice);
+  }
+  .btn-danger {
+    background: #fff;
+    border-color: var(--color-redline);
+    color: var(--color-redline);
+  }
+  .btn-text {
+    min-height: 44px;
+    font-weight: 600;
+    color: var(--color-blueline);
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .link {
+    color: var(--color-blueline);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .tag {
+    display: inline-block;
+    border: 1px solid currentColor;
+    border-radius: 3px;
+    padding: 0 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .sheet th {
+    text-align: left;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-slate);
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .sheet td {
+    padding: 0.625rem 0.75rem;
+    border-bottom: 1px solid var(--color-rule);
+    vertical-align: top;
+  }
+  .sheet tr:last-child td {
+    border-bottom: 0;
+  }
+  .sheet .num {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .notice {
+    border-left: 6px solid var(--color-tape);
+    background: #fff;
+    padding: 0.75rem 1rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn,
+  .nav-item {
+    transition: background-color 0.12s;
+  }
+}
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    font-size: 11pt;
+  }
+  .box {
+    border-color: #888;
+  }
+  @page {
+    margin: 16mm;
+  }
+}

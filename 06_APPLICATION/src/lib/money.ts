@@ -4,10 +4,17 @@ export const MAX_CENTS = 100_000_000; // $1,000,000
 export function parseMoney(input: string): number | null {
   let s = input.trim().replace(/[\s$]/g, "").replace(/^CAD?/i, "");
   let sign = 1;
-  if (/^\(.*\)$/.test(s)) { sign = -1; s = s.slice(1, -1); }
-  if (/^[-−+]/.test(s)) { if (s[0] !== "+") sign = -1; s = s.slice(1).replace(/^\$/, ""); }
+  if (/^\(.*\)$/.test(s)) {
+    sign = -1;
+    s = s.slice(1, -1);
+  }
+  if (/^[-−+]/.test(s)) {
+    if (s[0] !== "+") sign = -1;
+    s = s.slice(1).replace(/^\$/, "");
+  }
   if (/^(\d{1,3}(,\d{3})+|\d+)(\.\d{1,2})?$/.test(s)) s = s.replace(/,/g, "");
-  else if (/^\d+,\d{2}$/.test(s)) s = s.replace(",", "."); // French Canadian decimals
+  else if (/^\d+,\d{2}$/.test(s))
+    s = s.replace(",", "."); // French Canadian decimals
   else if (!/^\.\d{1,2}$/.test(s)) return null;
   const [d = "0", c = ""] = s.split(".");
   const cents = Number(d || "0") * 100 + Number(c.padEnd(2, "0"));
@@ -27,6 +34,10 @@ export function allocate(total: number, weights: number[]): number[] {
   const out = raw.map(Math.floor);
   let left = total - out.reduce((a, b) => a + b, 0);
   const order = raw.map((r, i) => [r - Math.floor(r), i] as const).sort((a, b) => b[0] - a[0] || a[1] - b[1]);
-  for (const [, i] of order) { if (left <= 0) break; out[i]!++; left--; }
+  for (const [, i] of order) {
+    if (left <= 0) break;
+    out[i]!++;
+    left--;
+  }
   return out;
 }
