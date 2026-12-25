@@ -123,7 +123,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                         kind={high ? "primary" : "plain"}
                         label={`Confirm ${r.description}`}
                         hidden={{ team: id, row: r.id }}
-                        className="flex flex-1 flex-wrap items-end gap-3"
+                        className="match flex flex-1 basis-full flex-wrap items-end gap-3 sm:basis-0"
                       >
                         <div className="min-w-56 flex-1">
                           <label className="sr-only" htmlFor={`m${r.id}`}>
@@ -176,7 +176,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
                           </select>
                         </div>
                         {!income && (
-                          <div className="min-w-48 flex-1">
+                          <div className="match-name min-w-48 flex-1">
                             <Field
                               id={`d${r.id}`}
                               label="Name parents will see"

@@ -2,7 +2,7 @@
 
 **Idea.** The official scoresheet is the one document in hockey everyone accepts. Dueline borrows its ruled boxes, stamped numbers and signatures, and the ice itself for one signature element.
 
-**Signature: the rink bar.** Collection progress is a rink seen from above. The puck sits at the share of money collected. The red centre line is half; the blue lines are one third and two thirds. Used once per page at most.
+**Signature: the rink bar.** Collection progress is a rink seen from above. The puck sits at the share of money collected. The red centre line is half; the blue lines sit at 37.5% and 62.5%, close to a real rink. The bar has a text label, so it never carries meaning alone. Used once per page at most.
 
 | Token | Value | Use |
 |---|---|---|

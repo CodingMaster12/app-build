@@ -397,6 +397,16 @@ describe("privacy", () => {
   });
 });
 
+it("a new sample season has no unposted budget changes, and line order is not a change", async () => {
+  const u = (await user()).id,
+    b = await B.getBook(u, await createSample(u));
+  expect(b.lines.map((l) => l.category)).toEqual(b.version!.lines.map((l) => l.category));
+  expect(B.budgetChanged(b.version, b.lines, b.draft.fee)).toBe(false);
+  expect(B.budgetChanged(b.version, [...b.lines].reverse(), b.draft.fee)).toBe(false);
+  expect(B.budgetChanged(b.version, b.lines.slice(1), b.draft.fee)).toBe(true);
+  expect(B.budgetChanged(b.version, b.lines, b.draft.fee + 1)).toBe(true);
+  expect(B.budgetChanged(null, b.lines, b.draft.fee)).toBe(true);
+});
 it("sample season shows every kind of match", async () => {
   const u = (await user()).id,
     t = await createSample(u);

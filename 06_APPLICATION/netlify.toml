@@ -1,0 +1,7 @@
+# In Netlify, set the base directory to 06_APPLICATION. Nothing is deployed yet: see 08_GROWTH_AND_LAUNCH.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"

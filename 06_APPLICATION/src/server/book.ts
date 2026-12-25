@@ -236,7 +236,7 @@ export async function getBook(userId: string, teamId: string) {
   const { team, role } = await access(userId, teamId);
   const [families, lines, version, plan, txns, people, votes, recs] = await Promise.all([
     loadFamilies(team.id),
-    q<Line>("select id, kind, category, label, amount_cents from budget_lines where team_id = $1 order by created_at, id", [team.id]),
+    q<Line>("select id, kind, category, label, amount_cents from budget_lines where team_id = $1 order by seq", [team.id]),
     loadVersion(team.id),
     loadPlan(team.id),
     loadTxns(team.id),
@@ -397,7 +397,7 @@ export async function publishBudget(userId: string, teamId: string, note: string
   return tx(async (t) => {
     await t.query("select id from teams where id = $1 for update", [team.id]);
     const lines = await t.query<BudgetLine>(
-      "select kind, category, label, amount_cents from budget_lines where team_id = $1 order by created_at, id",
+      "select kind, category, label, amount_cents from budget_lines where team_id = $1 order by seq",
       [team.id],
     );
     const fams = await t.query<{ o: number | null }>("select fee_override_cents o from families where team_id = $1 and not archived", [
@@ -1144,3 +1144,10 @@ export async function testCheckout(userId: string, plan: "season" | "association
   }
 }
 export { MAX_CENTS };
+
+type BudgetPart = Pick<Line, "kind" | "category" | "label" | "amount_cents">;
+/** True when the draft differs from what families last saw. Line order does not count as a change. */
+export function budgetChanged(posted: { lines: BudgetPart[]; fee_cents: number } | null | undefined, lines: BudgetPart[], fee: number) {
+  const key = (x: BudgetPart[]) => JSON.stringify(x.map((l) => [l.kind, l.category, l.label, l.amount_cents].join("|")).sort());
+  return !posted || key(posted.lines) !== key(lines) || posted.fee_cents !== fee;
+}

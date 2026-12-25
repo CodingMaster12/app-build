@@ -78,8 +78,8 @@ export default async function Home() {
           <div className="p-5">
             <h3>Can you send the monthly report?</h3>
             <p className="mt-2">
-              Type the closing balance from the statement. Dueline finds what is outstanding, shows any gap to the cent, and prints a
-              one-page report.
+              Type the closing balance from the statement. Dueline finds what is outstanding, shows any gap to the cent, and prints a report
+              to sign.
             </p>
           </div>
         </div>

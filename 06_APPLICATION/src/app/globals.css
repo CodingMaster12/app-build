@@ -31,6 +31,7 @@
     color: var(--color-ink);
     font-size: 1.0625rem;
     line-height: 1.5;
+    accent-color: var(--color-blueline);
   }
   h1,
   h2,
@@ -172,6 +173,16 @@
     border-bottom: 1px solid var(--color-rule);
     vertical-align: top;
   }
+  .sheet :is(td, th):first-child {
+    padding-left: 1rem;
+  }
+  .sheet :is(td, th):last-child {
+    padding-right: 1rem;
+  }
+  /* Linking to an entry already in the ledger keeps that entry's name. */
+  .match:has(option[value^="txn:"]:checked) .match-name {
+    display: none;
+  }
   .sheet tr:last-child td {
     border-bottom: 0;
   }
@@ -197,7 +208,19 @@
   }
   body {
     background: #fff;
-    font-size: 11pt;
+    font-size: 10pt;
+  }
+  tr,
+  .notice {
+    break-inside: avoid;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  .sheet td,
+  .sheet th {
+    padding-block: 0.2rem;
   }
   .box {
     border-color: #888;

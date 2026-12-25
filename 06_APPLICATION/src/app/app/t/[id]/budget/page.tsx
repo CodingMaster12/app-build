@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ActionForm } from "@/components/client";
 import { Cell, Field, Options, Select } from "@/components/ui";
+import { budgetChanged } from "@/server/book";
 import { pageBook } from "@/server/session";
 import { money } from "@/lib/money";
 import { niceDate } from "@/lib/dates";
@@ -12,9 +13,7 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     { book: b } = await pageBook(id),
     T = b.role === "treasurer" && !b.team.closed_on,
     v = b.version;
-  const key = (l: { kind: string; category: string; label: string; amount_cents: number }) =>
-    [l.kind, l.category, l.label, l.amount_cents].join("|");
-  const changed = !v || JSON.stringify(v.lines.map(key)) !== JSON.stringify(b.lines.map(key)) || v.fee_cents !== b.draft.fee;
+  const changed = budgetChanged(v, b.lines, b.draft.fee);
   const name = new Map(b.families.map((f) => [f.id, f.label])),
     votes = b.votes.filter((x) => b.active.some((f) => f.id === x.family_id));
   return (

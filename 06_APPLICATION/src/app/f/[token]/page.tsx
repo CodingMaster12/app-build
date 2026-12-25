@@ -72,7 +72,9 @@ export default async function Page({ params }: { params: Promise<{ token: string
           {s.owing > 0 && f.team.pay_to && (
             <div className="border-t border-rule p-4">
               <p>
-                Send an e-Transfer to <strong className="break-all">{f.team.pay_to}</strong>. Put “{f.label}” in the message.
+                Send an e-Transfer to
+                <strong className="block break-words">{f.team.pay_to}</strong>
+                Put “{f.label}” in the message.
               </p>
               <div className="mt-2">
                 <Copy text={f.team.pay_to} label="Copy address" />

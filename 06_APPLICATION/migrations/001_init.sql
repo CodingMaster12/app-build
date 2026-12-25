@@ -39,7 +39,8 @@ create index families_team on families(team_id);
 create table budget_lines (
   id uuid primary key default gen_random_uuid(), team_id uuid not null references teams on delete cascade,
   kind text not null check (kind in ('income','expense')), category text not null, label text not null,
-  amount_cents integer not null check (amount_cents >= 0), created_at timestamptz not null default now()
+  amount_cents integer not null check (amount_cents >= 0), created_at timestamptz not null default now(),
+  seq bigint generated always as identity
 );
 create index budget_lines_team on budget_lines(team_id);
 create table budget_versions (

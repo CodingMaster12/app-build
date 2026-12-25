@@ -22,8 +22,11 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
     owe = b.active.filter((f) => b.status.get(f.id)!.owing > 0).length;
   const checks: [boolean, string][] = [
     [!wait, wait ? "Expenses are still waiting for approval" : "No expenses are waiting for approval"],
-    [!open, open ? `${open} entries have not been seen at the bank` : "Every entry has been seen at the bank"],
-    [!owe, owe ? `${owe} families still owe fees` : "Every family has paid"],
+    [
+      !open,
+      open ? `${open} ${open === 1 ? "entry has" : "entries have"} not been seen at the bank` : "Every entry has been seen at the bank",
+    ],
+    [!owe, owe ? `${owe} ${owe === 1 ? "family still owes" : "families still owe"} fees` : "Every family has paid"],
     [b.balance >= 0, b.balance < 0 ? "The team has spent more than it has" : "The team is not in debt"],
   ];
   return (

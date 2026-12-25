@@ -44,9 +44,7 @@ export default async function Page({
       <div className="grid gap-6">
         <h1>Statements</h1>
         <Locked team={id} what="Monthly reconciliation">
-          <p>
-            Compare the books with your bank statement and print a one-page report for your association. The page for parents stays free.
-          </p>
+          <p>Compare the books with your bank statement and print a report for your association. The page for parents stays free.</p>
         </Locked>
       </div>
     );

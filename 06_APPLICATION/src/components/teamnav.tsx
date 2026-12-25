@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 const N = [
   ["", "Overview"],
   ["/families", "Families"],
@@ -12,10 +13,14 @@ const N = [
 ] as const;
 export function TeamNav({ id }: { id: string }) {
   const p = usePathname(),
-    b = `/app/t/${id}`;
+    b = `/app/t/${id}`,
+    list = useRef<HTMLUListElement>(null);
+  useEffect(() => {
+    list.current?.querySelector("[aria-current]")?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [p]);
   return (
     <nav aria-label="Team" className="-mx-4 mt-3 overflow-x-auto px-4 lg:mx-0 lg:px-0">
-      <ul className="flex gap-1 lg:flex-col">
+      <ul ref={list} className="flex gap-1 lg:flex-col">
         {N.map(([h, l]) => {
           const on = p === b + h || (h === "/statement" && p === b + "/close");
           return (

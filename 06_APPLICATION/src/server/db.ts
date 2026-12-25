@@ -90,7 +90,9 @@ const g = globalThis as unknown as { __dueline?: Promise<Driver> };
 export function db(): Promise<Driver> {
   return (g.__dueline ??= (async () => {
     const url = process.env.DATABASE_URL;
-    if (!url && process.env.NETLIFY) throw new Error("DATABASE_URL is required in production");
+    // Serverless disks are wiped between runs: refuse to start rather than lose records.
+    if (!url && (process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME || process.env.VERCEL))
+      throw new Error("DATABASE_URL is required in production");
     const d = url ? await server(url) : await embedded(process.env.DATA_DIR === "memory" ? undefined : process.env.DATA_DIR || ".data");
     await migrate(d, !!url);
     return d;

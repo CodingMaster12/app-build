@@ -24,7 +24,9 @@ async function sound(page: Page, where: string) {
 }
 const watch = (page: Page) => {
   const bad: string[] = [];
-  page.on("console", (m) => { if (m.type() === "error" && !/404|Failed to load resource/.test(m.text())) bad.push(m.text()); });
+  page.on("console", (m) => {
+    if (m.type() === "error" && !/404|Failed to load resource/.test(m.text())) bad.push(m.text());
+  });
   page.on("pageerror", (e) => bad.push(e.message));
   return bad;
 };
@@ -85,9 +87,14 @@ test("a treasurer runs a season from sign-up to a reconciled month", async ({ pa
   await expect(page.getByText("Answer 1 budget question")).toBeVisible();
 
   await nav(page, "Bank");
-  const prev = new Date(); prev.setUTCDate(0); const lm = prev.toISOString().slice(0, 7);
+  const prev = new Date();
+  prev.setUTCDate(0);
+  const lm = prev.toISOString().slice(0, 7);
   const csv = `Date,Description,Withdrawals,Deposits\n${lm}-10,INTERAC E-TRANSFER RECEIVED T ABARA,,100.00\n${lm}-11,INTERAC E-TRANSFER RECEIVED ROSE OLD,,100.00\n${lm}-12,RIVERBEND TOURNEY,150.00,\n`;
-  const upload = async () => { await page.getByLabel("CSV file").setInputFiles({ name: "bank.csv", mimeType: "text/csv", buffer: Buffer.from(csv) }); await page.getByRole("button", { name: "Import file" }).click(); };
+  const upload = async () => {
+    await page.getByLabel("CSV file").setInputFiles({ name: "bank.csv", mimeType: "text/csv", buffer: Buffer.from(csv) });
+    await page.getByRole("button", { name: "Import file" }).click();
+  };
   await upload();
   await expect(page.getByText("3 new rows.")).toBeVisible();
   await page.getByRole("button", { name: "Confirm 1 clear match" }).click();
@@ -98,13 +105,20 @@ test("a treasurer runs a season from sign-up to a reconciled month", async ({ pa
   await rose.getByRole("button", { name: /^Confirm/ }).click();
   await expect(page.getByTestId("bank-row")).toHaveCount(1);
   await page.getByRole("combobox", { name: "What is this?" }).selectOption({ label: "Tournaments" });
-  await page.getByTestId("bank-row").getByRole("button", { name: /^Confirm/ }).click();
+  await page
+    .getByTestId("bank-row")
+    .getByRole("button", { name: /^Confirm/ })
+    .click();
   await expect(page.getByText("Every imported row is dealt with.")).toBeVisible();
   await upload();
   await expect(page.getByText("0 new rows. 3 already imported.")).toBeVisible();
 
   await nav(page, "Ledger");
-  await page.locator("li").filter({ hasText: "RIVERBEND" }).locator("input[type=file]").setInputFiles({ name: "r.png", mimeType: "image/png", buffer: await page.screenshot() });
+  await page
+    .locator("li")
+    .filter({ hasText: "RIVERBEND" })
+    .locator("input[type=file]")
+    .setInputFiles({ name: "r.png", mimeType: "image/png", buffer: await page.screenshot() });
   await expect(page.getByRole("link", { name: "Receipt 1" })).toBeVisible();
   const receipt = await page.request.get((await page.getByRole("link", { name: "Receipt 1" }).getAttribute("href"))!);
   expect(receipt.headers()["content-type"]).toBe("image/jpeg");
@@ -130,13 +144,20 @@ test("a treasurer runs a season from sign-up to a reconciled month", async ({ pa
 test("every page is accessible and fits the screen", async ({ page }) => {
   test.setTimeout(120_000);
   const bad = watch(page);
-  for (const p of ["/", "/calculator", "/pricing", "/privacy", "/terms", "/signup", "/login", "/recover"]) { await page.goto(p); await sound(page, p); }
+  for (const p of ["/", "/calculator", "/pricing", "/privacy", "/terms", "/signup", "/login", "/recover"]) {
+    await page.goto(p);
+    await sound(page, p);
+  }
   await signUp(page);
   await sound(page, "/app");
   await page.getByRole("button", { name: "Open the sample season" }).click();
   await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
   const base = page.url();
-  for (const p of ["", "/families", "/budget", "/ledger", "/bank", "/statement", "/close", "/settings"]) { await page.goto(base + p); await expect(page.locator("h1")).toBeVisible(); await sound(page, `sample${p}`); }
+  for (const p of ["", "/families", "/budget", "/ledger", "/bank", "/statement", "/close", "/settings"]) {
+    await page.goto(base + p);
+    await expect(page.locator("h1")).toBeVisible();
+    await sound(page, `sample${p}`);
+  }
   await page.goto(base);
   await page.getByRole("link", { name: "See what parents see" }).click();
   await expect(page.getByText("15 of 17 families")).toBeVisible();
@@ -216,7 +237,11 @@ test("strangers get nothing", async ({ page, request, browser }) => {
   expect(h["content-security-policy"]).toContain("frame-ancestors 'none'");
   expect(h["content-security-policy"]).not.toContain("unsafe");
   expect(h["x-powered-by"]).toBeUndefined();
-  const login = await page.request.post("/login", { headers: { Origin: "https://evil.example", "Next-Action": "x" }, data: "x", failOnStatusCode: false });
+  const login = await page.request.post("/login", {
+    headers: { Origin: "https://evil.example", "Next-Action": "x" },
+    data: "x",
+    failOnStatusCode: false,
+  });
   expect(login.status()).toBeGreaterThanOrEqual(400);
   await page.goto("/login?next=https://evil.example");
   await expect(page).toHaveURL(/\/app$/);
